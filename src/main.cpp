@@ -22,19 +22,25 @@ DFPlayer - A Mini MP3 Player For Arduino
 #include "Arduino.h"
 #include "DFRobotDFPlayerMini.h"
 #include <SoftwareSerial.h>
+#include <avr/sleep.h>
 
-SoftwareSerial softSerial(/*rx =*/10, /*tx =*/11);
+SoftwareSerial softSerial(10, 11);
 #define FPSerial softSerial
 
 DFRobotDFPlayerMini myDFPlayer;
 void printDetail(uint8_t type, int value);
 
-int inPin = 13;    // pushbutton connected to digital pin 13
-unsigned long lastMotionTime = 0; // Variable, um die Zeit des letzten Bewegungssignals zu speichern
-unsigned long waitTime = 30000; // Wartezeit in Millisekunden (30 Sekunden)
+// Pin configuration
+int inPin = 2;    // Motion detector connected to digital pin 2
+unsigned long lastMotionTime = 0; // Variable to store the time of the last motion signal
+unsigned long waitTime = 30000; // Wait time in milliseconds (30 seconds)
 bool musicPlaying = false;
 
-bool init_df_player(){
+// Function declarations
+void wakeUp();
+void enterSleepMode();
+
+bool init_dfplayer(){
   FPSerial.begin(9600);
   Serial.begin(9600);
 
@@ -42,13 +48,13 @@ bool init_df_player(){
   Serial.println(F("DFRobot DFPlayer Mini Demo"));
   Serial.println(F("Initializing DFPlayer ... (May take 3~5 seconds)"));
 
-  if (!myDFPlayer.begin(FPSerial, /*isACK = */true, /*doReset = */true)) {  //Use serial to communicate with mp3.
+  if (!myDFPlayer.begin(FPSerial, true, true)) {  // Use serial to communicate with mp3.
     Serial.println(F("Unable to begin:"));
     Serial.println(F("1.Please recheck the connection!"));
     Serial.println(F("2.Please insert the SD card!"));
     while(true){
-      delay(1000); // Code to compatible with ESP8266 watch dog.
-      if (init_df_player()){
+      delay(1000); // Code to compatible with ESP8266 watchdog.
+      if (init_dfplayer()){
         break;
       }
     }
@@ -56,57 +62,69 @@ bool init_df_player(){
   return true;
 }
 
-void setup()
-{
-  pinMode(inPin, INPUT);    // sets the digital pin 7 as input
+void setup() {
+  pinMode(inPin, INPUT);    // Sets the digital pin as input
   
-  init_df_player();
-
+  init_dfplayer();
   Serial.println(F("DFPlayer Mini online."));
+  myDFPlayer.volume(10);  // Set volume value. From 0 to 30
 
-  myDFPlayer.volume(10);  //Set volume value. From 0 to 30
-  //myDFPlayer.play(1);
-  //myDFPlayer.pause();
+  // Attach interrupt to pin 2
+  attachInterrupt(digitalPinToInterrupt(inPin), wakeUp, RISING);
 }
 
-void loop()
-{
-  delay(100);
-  // Überprüfe, ob ein Bewegungssignal erkannt wurde
+void loop() {
+  // Check if a motion signal was detected
   if (digitalRead(inPin) == HIGH) {
-    Serial.println("Bewegung erkannt!");
-    Serial.println("Trigered");
-    
-    // Setze die Zeit des letzten Bewegungssignals
+    Serial.println("Motion detected!");
+
+    // Set the time of the last motion signal
     lastMotionTime = millis();
-    // Wenn die Musik nicht bereits spielt, starte die Musik
+
+    // Start music if not already playing
     if (!musicPlaying) {
-      Serial.println("started music");
-      myDFPlayer.start();  //Play the first mp3
+      Serial.println("Starting music...");
+      myDFPlayer.start();  // Play the first mp3
       musicPlaying = true;
-    }else{
-      Serial.println("music still playing");
+    } else {
+      Serial.println("Music still playing...");
     }
   }
 
-  // Überprüfe, ob die Wartezeit abgelaufen ist
-  if (millis() - lastMotionTime >= waitTime) {
-
-    // Hier füge den Code für deine gewünschte Aktion ein
-    Serial.println("stopped after "+static_cast<String>(waitTime) + "ms");
+  // Check if the wait time has elapsed
+  if (millis() - lastMotionTime >= waitTime && musicPlaying) {
+    Serial.println("Stopping music after " + static_cast<String>(waitTime) + "ms");
     myDFPlayer.pause();
+    musicPlaying = false;
+  }
 
-    musicPlaying=false;
-    // Setze die Zeit des letzten Bewegungssignals zurück
-    lastMotionTime = millis();
+  // If no motion is detected and music is not playing, enter sleep mode
+  if (!musicPlaying && millis() - lastMotionTime >= waitTime) {
+    Serial.println("Entering sleep mode...");
+    enterSleepMode();
   }
 
   if (myDFPlayer.available()) {
-    printDetail(myDFPlayer.readType(), myDFPlayer.read()); //Print the detail message from DFPlayer to handle different errors and states.
+    printDetail(myDFPlayer.readType(), myDFPlayer.read()); // Print the detail message from DFPlayer to handle different errors and states.
   }
 }
 
-void printDetail(uint8_t type, int value){
+void enterSleepMode() {
+  set_sleep_mode(SLEEP_MODE_PWR_DOWN); // Set sleep mode to power down
+  sleep_enable(); // Enable sleep mode
+  sleep_mode();   // Put the Arduino into sleep mode
+
+  // The Arduino will continue from here after waking up
+  sleep_disable(); // Disable sleep mode after waking up
+  Serial.println("Woke up from sleep!");
+}
+
+void wakeUp() {
+  // This function will be called when the interrupt occurs
+  // It doesn't need to do anything, just wakes up the Arduino
+}
+
+void printDetail(uint8_t type, int value) {
   switch (type) {
     case TimeOut:
       Serial.println(F("Time Out!"));
@@ -165,5 +183,4 @@ void printDetail(uint8_t type, int value){
     default:
       break;
   }
-
 }

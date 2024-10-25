@@ -67,7 +67,7 @@ void setup() {
   
   init_dfplayer();
   Serial.println(F("DFPlayer Mini online."));
-  myDFPlayer.volume(10);  // Set volume value. From 0 to 30
+  myDFPlayer.volume(15);  // Set volume value. From 0 to 30
 
   // Attach interrupt to pin 2
   attachInterrupt(digitalPinToInterrupt(inPin), wakeUp, RISING);

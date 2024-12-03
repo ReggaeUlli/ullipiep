@@ -70,7 +70,7 @@ void setup() {
   myDFPlayer.volume(15);  // Set volume value. From 0 to 30
 
   // Attach interrupt to pin 2
-  attachInterrupt(digitalPinToInterrupt(inPin), wakeUp, RISING);
+  //attachInterrupt(digitalPinToInterrupt(inPin), wakeUp, RISING);
 }
 
 void loop() {
@@ -99,10 +99,10 @@ void loop() {
   }
 
   // If no motion is detected and music is not playing, enter sleep mode
-  if (!musicPlaying && millis() - lastMotionTime >= waitTime) {
-    Serial.println("Entering sleep mode...");
-    enterSleepMode();
-  }
+  //if (!musicPlaying && millis() - lastMotionTime >= waitTime) {
+  //  Serial.println("Entering sleep mode...");
+  //  enterSleepMode();
+  //}
 
   if (myDFPlayer.available()) {
     printDetail(myDFPlayer.readType(), myDFPlayer.read()); // Print the detail message from DFPlayer to handle different errors and states.

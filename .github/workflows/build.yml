@@ -23,6 +23,12 @@ jobs:
         run: python cad/gehaeuse.py
       - name: Firmware bauen
         run: pio run
+      - name: V2 prüfen (Gehäuse, Firmware im Simulator, PlatformIO)
+        run: |
+          python v2/cad/gehaeuse.py
+          sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc libsimavr-dev libelf-dev
+          make -C v2/firmware test
+          pio run -d v2/firmware
       - name: Release anlegen
         if: startsWith(github.ref, 'refs/tags/')
         env:
@@ -30,4 +36,4 @@ jobs:
         run: |
           cp .pio/build/uno/firmware.hex ullipiep-uno.hex
           gh release create "$GITHUB_REF_NAME" --title "Ullipiep $GITHUB_REF_NAME" --generate-notes \
-            cad/stl/*.stl cad/ullipiep.step ullipiep-uno.hex
+            cad/stl/*.stl cad/ullipiep.step ullipiep-uno.hex v2/cad/stl/*.stl v2/cad/ullipiep-v2.step v2/firmware/ullipiep-v2.hex

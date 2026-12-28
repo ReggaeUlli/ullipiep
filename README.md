@@ -42,10 +42,12 @@ pip install -r cad/requirements.txt
 python cad/gehaeuse.py
 ```
 
-## Wie es weitergeht
+## V2 ist in Arbeit
 
-Version 2 soll billiger werden, ohne Arduino auskommen und mit Batterien laufen:
-[Plan für V2](doc/v2.md).
+Kleiner, billiger, ohne Arduino und mit Batterien. Firmware, Schaltplan und Gehäuse sind
+als Entwurf da, aufgebaut ist sie noch nicht: [zu V2](v2/README.md).
+
+![V1 und V2 im gleichen Maßstab](site/img/v1-v2.png)
 
 ## In English
 

@@ -1,9 +1,9 @@
-# Zwitscherbox
+# Ullipiep
 
 Ein kleines Haus, das losträllert, sobald jemand vorbeikommt. Bewegungsmelder,
 MP3-Modul, Lautsprecher und ein Arduino, mehr steckt nicht drin.
 
-**Website:** https://reggaeulli.github.io/zwitscherbox/
+**Website:** https://reggaeulli.github.io/ullipiep/
 
 | Aus Sperrholz gebaut | Zum Ausdrucken |
 |---|---|
@@ -57,6 +57,3 @@ wiring is shown above, settings live in [include/config.h](include/config.h).
 
 [GPL-3.0](LICENSE). Die Firmware geht auf das DFPlayer-Beispiel von DFRobot (LGPL) zurück.
 Schrift der Website: Bricolage Grotesque ([OFL](site/fonts/OFL.txt)).
-
-Privates Bastelprojekt. „Zwitscherbox“ ist eine Marke der Relaxound GmbH, zu der
-keine Verbindung besteht.

@@ -6,3 +6,6 @@
 
 __pycache__/
 site/dateien/
+*.elf
+v2/firmware/*.hex
+v2/firmware/test/sim

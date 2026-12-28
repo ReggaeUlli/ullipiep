@@ -78,7 +78,6 @@ footer p+p{margin-top:8px}
 .house{width:min(62vw,260px)}
 .waves i{width:100px;height:100px;margin:-50px}
 .pics{grid-template-columns:1fr 1fr}.pics figure:first-child{grid-column:1/-1}.pics figure:first-child img{aspect-ratio:auto}
-.v2 th:nth-child(3),.v2 td:nth-child(3){display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .waves i{animation:none;opacity:.5}}
 </style>
@@ -142,18 +141,21 @@ footer p+p{margin-top:8px}
 <div class="acts"><a class="btn" href="https://github.com/ReggaeUlli/ullipiep/blob/main/doc/bauanleitung.md">Bauanleitung</a><a class="btn" href="https://github.com/ReggaeUlli/ullipiep">Code auf GitHub</a></div>
 </div></section>
 
-<section class="v2"><div class="w">
+<section class="v2"><div class="w two">
+<div>
 <h2>Die n&auml;chste wird kleiner</h2>
-<p class="lead">Version 2 soll weniger kosten, ohne Arduino auskommen und mit Batterien laufen. Noch ist sie nur ein Plan.</p>
+<p class="lead">Version 2 kommt ohne Arduino aus und l&auml;uft mit drei AA-Batterien. Firmware, Schaltplan und Geh&auml;use sind entworfen, aufgebaut ist sie noch nicht.</p>
 <table>
-<thead><tr><th>Heute</th><th>Version 2</th><th>Warum</th></tr></thead>
+<thead><tr><th>Heute</th><th>Version 2</th></tr></thead>
 <tbody>
-<tr><td>Arduino Uno</td><td>ATtiny85</td><td>ein einzelner Chip, der fast immer schl&auml;ft</td></tr>
-<tr><td>HC-SR501</td><td>AM312</td><td>kleiner und l&auml;uft mit wenig Spannung</td></tr>
-<tr><td>USB-Kabel</td><td>3 &times; AA</td><td>die Box h&auml;ngt, wo sie will</td></tr>
-<tr><td>3-Zoll-Lautsprecher</td><td>40 mm</td><td>das Haus wird etwa halb so gro&szlig;</td></tr>
+<tr><td>Arduino Uno</td><td>ATtiny85, schl&auml;ft fast immer</td></tr>
+<tr><td>USB-Kabel</td><td>3 &times; AA</td></tr>
+<tr><td>Lautsprecher, 3 Zoll</td><td>40 mm</td></tr>
+<tr><td>198 mm hoch</td><td>111 mm hoch</td></tr>
 </tbody></table>
-<div class="acts"><a class="btn" href="https://github.com/ReggaeUlli/ullipiep/blob/main/doc/v2.md">Zum Plan</a></div>
+<div class="acts"><a class="btn" href="https://github.com/ReggaeUlli/ullipiep/tree/main/v2">Entwurf ansehen</a></div>
+</div>
+<figure><img src="img/v1-v2.png" width="979" height="973" loading="lazy" alt="Version 1 und die deutlich kleinere Version 2 nebeneinander, beide als Haus mit Sensorkuppel, Vogel und Schalll&ouml;chern"></figure>
 </div></section>
 </main>
 

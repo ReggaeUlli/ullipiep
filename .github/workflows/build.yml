@@ -28,6 +28,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp .pio/build/uno/firmware.hex zwitscherbox-uno.hex
-          gh release create "$GITHUB_REF_NAME" --title "Zwitscherbox $GITHUB_REF_NAME" --generate-notes \
-            cad/stl/*.stl cad/zwitscherbox.step zwitscherbox-uno.hex
+          cp .pio/build/uno/firmware.hex ullipiep-uno.hex
+          gh release create "$GITHUB_REF_NAME" --title "Ullipiep $GITHUB_REF_NAME" --generate-notes \
+            cad/stl/*.stl cad/ullipiep.step ullipiep-uno.hex

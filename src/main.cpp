@@ -1,4 +1,4 @@
-// Zwitscherbox: Bewegung erkannt -> Vogelgezwitscher.
+// Ullipiep: Bewegung erkannt -> Vogelgezwitscher.
 // Einstellungen stehen in include/config.h.
 //
 // Entstanden aus dem DFPlayer-Beispiel von Angelo Qiao (DFRobot, LGPL),
@@ -57,7 +57,7 @@ void setup() {
   mp3Serial.begin(9600);
   randomSeed(analogRead(A0));
 
-  Serial.println(F("Zwitscherbox startet ..."));
+  Serial.println(F("Ullipiep startet ..."));
   while (!mp3.begin(mp3Serial, true, true)) {
     Serial.println(F("Kein DFPlayer: Kabel und SD-Karte prüfen."));
     delay(1000);

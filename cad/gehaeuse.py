@@ -1,4 +1,4 @@
-"""Zwitscherbox V1 - druckbares Gehäuse in build123d.
+"""Ullipiep V1 - druckbares Gehäuse in build123d.
 
 Blickrichtung: von HINTEN in die offene Box, so wie man sie zusammenbaut.
     x = links -> rechts, y = unten -> oben, z = 0 ist die Außenseite der Front,
@@ -198,7 +198,7 @@ if __name__ == "__main__":
         asm = []
         for n, p in {**printed, **elec}.items():
             c = Compound(children=list(p.solids())); c.label = n; asm.append(c)
-        export_step(Compound(label="zwitscherbox", children=asm), str(OUT / "zwitscherbox.step"))
+        export_step(Compound(label="ullipiep", children=asm), str(OUT / "ullipiep.step"))
     if args.render_dir:
         d = Path(args.render_dir); d.mkdir(parents=True, exist_ok=True)
         vogel = at(CX, 116, 0.05, extrude(bird(), 0.5))  # nur fürs Bild: Gravur ausgemalt

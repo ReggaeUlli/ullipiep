@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p site/dateien && cp cad/stl/*.stl cad/zwitscherbox.step site/dateien/
+      - run: mkdir -p site/dateien && cp cad/stl/*.stl cad/ullipiep.step site/dateien/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
